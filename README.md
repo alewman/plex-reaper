@@ -212,10 +212,10 @@ PROTECTED ITEMS (not eligible for deletion) — 63 items
 
 ```mermaid
 flowchart LR
-    A[Plex DB / API] -->|MediaItem[]| B[filters.partition_candidates]
+    A[Plex DB / API] -->|MediaItems| B[filters.partition_candidates]
     B --> C[candidates]
     C -->|write_selection_list| D[candidates.txt]
-    D -->|you edit &#91;X&#93;| D
+    D -->|you mark X| D
     D -->|parse_selection_file| E{execute}
     E -->|movies| F[Radarr<br/>unmonitor + delete files]
     E -->|shows| G[Sonarr<br/>unmonitor + delete files]
