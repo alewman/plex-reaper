@@ -1,0 +1,43 @@
+# PlexReaper configuration example
+# Copy to cleanup_config.yaml and edit as needed. Values in .env override these.
+
+# Path to a read-only copy of your Plex SQLite database.
+# Leave unset if you only use --use-api.
+#   Default Plex location (Linux):
+#     /var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Plug-in Support/Databases/com.plexapp.plugins.library.db
+plex_database: null
+
+radarr:
+  url: http://localhost:7878
+  api_key: YOUR_RADARR_API_KEY
+  # Plex library IDs that map to this Radarr instance (use --list-libraries to discover)
+  library_ids: [2]
+
+sonarr:
+  url: http://localhost:8989
+  api_key: YOUR_SONARR_API_KEY
+  library_ids: [3]
+
+# Libraries that are NEVER scanned for cleanup.
+excluded_libraries: []
+
+# Items in any of these genres are marked [P] (protected) and can't be selected.
+protected_genres:
+  - Sport
+
+# Regex patterns (Python syntax) that protect items by title.
+protected_title_patterns:
+  - "(?i)\\bIMAX\\b"
+
+# Default cleanup criteria (can be overridden by CLI flags).
+defaults:
+  min_days_in_library: 365
+  max_rating: null           # null = any rating, or a float like 5.0
+  never_watched_only: true
+  min_size_gb: 0
+
+# What to do when cleaning up:
+#   unmonitor_and_delete  — unmonitor in *arr then delete files (recommended)
+#   unmonitor_only        — just unmonitor, leave files alone
+#   report_only           — do nothing, just report
+cleanup_action: unmonitor_and_delete

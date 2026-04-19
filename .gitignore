@@ -1,0 +1,41 @@
+# Secrets / local config
+.env
+.env.local
+*.secret
+
+# Plex databases and exports (contain personal library data)
+com.plexapp.plugins.library.db*
+*.db
+*.db-shm
+*.db-wal
+
+# Generated output
+candidates*.txt
+cleanup_report*.txt
+*_analysis.csv
+reports/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/

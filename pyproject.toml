@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plex-reaper"
+version = "0.1.0"
+description = "Find and prune unwatched, low-rated content from your Plex library, with Radarr/Sonarr integration."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Aubrey" }]
+keywords = ["plex", "radarr", "sonarr", "cleanup", "media", "library"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+config = ["PyYAML>=6.0", "python-dotenv>=1.0"]
+dev = [
+    "pytest>=7",
+    "ruff>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/alewman/plex-reaper"
+Issues = "https://github.com/alewman/plex-reaper/issues"
+
+[project.scripts]
+plex-reaper = "plexreaper.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["plexreaper*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+# UP006/UP007/UP045: keep Optional/Union for py3.9 compatibility.
+ignore = ["E501", "UP006", "UP007", "UP045"]
