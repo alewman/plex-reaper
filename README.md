@@ -42,7 +42,7 @@ Other things that make this tool different:
   (no filesystem access needed).
 - **Tiny**: zero runtime dependencies in the core, single CLI, no Docker,
   no web UI, no background daemon. If you want a polished web-based manager,
-  [Maintainerr](https://github.com/jorenn92/Maintainerr) is a better fit.
+  [Maintainerr](https://github.com/Maintainerr/Maintainerr) is a better fit.
 
 ## Features
 
